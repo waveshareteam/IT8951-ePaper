@@ -141,8 +141,8 @@ static void EPD_IT8951_WriteMuitiData(UWORD* Data_Buf, UDOUBLE Length)
 
     for(UDOUBLE i = 0; i<Length; i++)
     {
-        Block[Block_Len++] = Data_Buf[i]>>8;
-	    Block[Block_Len++] = Data_Buf[i];
+        Block[Block_Len++] = Data_Buf[i]>>8; // copy in the word's high byte
+	    Block[Block_Len++] = Data_Buf[i];    // copy in the word's low byte
 
 	    if (Block_Len == sizeof(Block)) {
 	        DEV_SPI_Write_nByte(Block, Block_Len);

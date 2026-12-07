@@ -93,9 +93,8 @@ Info: Sends a buffer of bytes over SPI in as few calls as the GPIO library allow
 void DEV_SPI_Write_nByte(const UBYTE *Buf, UDOUBLE Len)
 {
 #ifdef BCM
-	bcm2835_spi_writenb((char*)Buf, Len); // send the buffer in one call
+	bcm2835_spi_writenb((char*)Buf, Len);
 #elif  LGPIO
-	// spidev driver defaults to a 4KB buffer size, so that's the most we can send at once.
     while (Len > 0)
 	{
         int Count = (Len > DEV_SPI_MAX_TRANSFER) ? DEV_SPI_MAX_TRANSFER : (int)Len;
