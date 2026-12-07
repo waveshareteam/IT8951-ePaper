@@ -92,7 +92,7 @@
 /**
  * other
 */
-#define DEV_SPI_MAX_TRANSFER 4096 // spidev's max buffer size
+#define DEV_SPI_MAX_TRANSFER 4096 // spidev's default buffer size
 
 
 /*------------------------------------------------------------------------------------------------------*/
