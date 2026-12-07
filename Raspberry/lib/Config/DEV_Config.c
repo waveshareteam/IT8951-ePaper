@@ -86,6 +86,36 @@ void DEV_SPI_WriteByte(UBYTE Value)
 }
 
 /******************************************************************************
+function:	DEV_SPI_Write_nByte
+parameter: buffer of data to send (`Buf`), number of bytes to send (`Len`)
+Info: Sends a buffer of bytes over SPI in as few calls as the GPIO library allows.
+******************************************************************************/
+void DEV_SPI_Write_nByte(const UBYTE *Buf, UDOUBLE Len)
+{
+#ifdef BCM
+	bcm2835_spi_writenb((char*)Buf, Len);
+#elif  LGPIO
+    while (Len > 0)
+	{
+        int Count = (Len > DEV_SPI_MAX_TRANSFER) ? DEV_SPI_MAX_TRANSFER : (int)Len;
+        int Sent = lgSpiWrite(SPI_Handle, (char*)Buf, Count);
+
+        if (Sent != Count) {
+            Debug("lgSpiWrite failed: sent %d of %d bytes\r\n", Sent, Count);
+            return;
+        }
+
+        Buf += Count;
+        Len -= Count;
+    }
+#elif GPIOD
+	// gpiod has no bulk write function, so send one byte per call
+	for (UDOUBLE i = 0; i < Len; i++)
+		DEV_HARDWARE_SPI_TransferByte(Buf[i]);
+#endif
+}
+
+/******************************************************************************
 function:	SPI Read
 parameter:
 Info:
